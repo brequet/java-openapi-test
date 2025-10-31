@@ -23,8 +23,6 @@
             <optional>true</optional>
         </dependency>
 
-
-
         <!-- SpringDoc OpenAPI UI pour Swagger -->
         <dependency>
             <groupId>org.springdoc</groupId>
@@ -42,4 +40,46 @@
         </dependency>
     </dependencies>
 
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <profile>
+            <id>generate-openapi-spec</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>3.3.0</version>
+                        <executions>
+                            <execution>
+                                <id>generate-openapi-json</id>
+                                <phase>integration-test</phase>
+                                <goals>
+                                    <goal>java</goal>
+                                </goals>
+                                <configuration>
+                                    <mainClass>com.brequet.api.OpenApiSpecGenerator</mainClass>
+                                    <classpathScope>test</classpathScope>
+                                    <systemProperties>
+                                        <systemProperty>
+                                            <key>openapi.output.dir</key>
+                                            <value>${project.build.directory}</value>
+                                        </systemProperty>
+                                    </systemProperties>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
