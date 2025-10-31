@@ -17,6 +17,14 @@
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+
+
         <!-- SpringDoc OpenAPI UI pour Swagger -->
         <dependency>
             <groupId>org.springdoc</groupId>
