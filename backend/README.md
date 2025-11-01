@@ -1,0 +1,1 @@
+This is the 'backend' module of the project. It implements the REST contract defined in the 'api' module.

@@ -1,27 +1,32 @@
 package com.brequet.api;
 
-import org.springframework.boot.SpringApplication;
-import org.springframework.context.ConfigurableApplicationContext;
+import lombok.RequiredArgsConstructor;
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.stereotype.Component;
+
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-public class OpenApiSpecGenerator {
+@Component
+@RequiredArgsConstructor
+public class OpenApiSpecGenerator implements ApplicationRunner {
 
-    public static void main(String[] args) throws Exception {
+    final OpenApiGenerator openApiGenerator;
 
-        try (ConfigurableApplicationContext context = SpringApplication.run(ApiApplication.class)) {
-            OpenApiGenerator openApiGenerator = context.getBean(OpenApiGenerator.class);
-            String json = openApiGenerator.getOpenApiJson();
+    @Override
+    public void run(ApplicationArguments args) throws Exception {
 
-            // Read the output directory from system properties, defaulting to "target"
-            String outputDir = System.getProperty("openapi.output.dir", "target");
-            Path outputPath = Paths.get(outputDir, "openapi.json");
+        String json = openApiGenerator.getOpenApiJson();
 
-            Files.createDirectories(outputPath.getParent());
-            Files.writeString(outputPath, json);
+        String outputDir = System.getProperty("openapi.output.dir",
+                Paths.get("api", "target").toString());
+        Path outputPath = Paths.get(outputDir, "openapi.json");
 
-            System.out.println("✅ OpenAPI spec successfully generated at " + outputPath.toAbsolutePath());
-        }
+        Files.createDirectories(outputPath.getParent());
+        Files.writeString(outputPath, json);
+
+        System.out.println("✅ OpenAPI spec successfully generated at " + outputPath.toAbsolutePath());
     }
 }
